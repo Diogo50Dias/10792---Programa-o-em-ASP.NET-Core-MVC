@@ -1,0 +1,70 @@
+POST http://localhost:2525/imposters
+Content-Type: application/json
+
+{
+  "name": "exercicio13",
+  "port": 2323,
+  "protocol": "http",
+  "stubs": [
+    {
+      "responses": [
+        {
+          "is": {
+            "statusCode": 200,
+            "headers": {"Content-Type": "application/json"},
+            "body": {
+              "username": "user1",
+              "email": "user1@gmail.com"
+            }
+          }
+        }
+      ],
+      "predicates": [
+        {
+          "equals": {
+            "path": "/api/profile",
+            "method": "GET",
+            "headers": { "Authorization": "Bearer validtoken" }
+          }
+        }
+      ]
+    },
+    {
+      "responses": [
+        {
+          "is": {
+            "statusCode": 403,
+            "headers": {"Content-Type": "application/json"},
+            "body": {
+              "error": "proibido",
+              "msg": "acesso negado"
+            }
+          }
+        }
+      ],
+      "predicates": [
+        {
+          "equals": {
+            "path": "/api/profile",
+            "method": "GET"
+          }
+        }
+      ]
+    }
+  ]
+}
+
+
+###
+
+GET http://localhost:2323/api/profile
+Authorization: Bearer validtoken
+
+###
+
+GET http://localhost:2323/api/profile
+Authorization: Bearer token_errado
+
+###
+
+GET http://localhost:2323/api/profile

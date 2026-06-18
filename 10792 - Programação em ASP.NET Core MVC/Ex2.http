@@ -1,0 +1,44 @@
+post http://localhost:2525/imposters
+Content-Type: application/json
+
+{
+  "name":"exercicio2",
+  "port":4002,
+  "protocol":"http",
+  "stubs":[{
+    "responses":[
+      {
+        "is":{
+          "statusCode":200,
+          "headers":{"Content-Type":"application/json"},
+          "body":{"brand":"Toyota",
+                  "resultados":[
+                    {
+                        "id":1,
+                        "modelo":"CH-R",
+                        "preco":20500
+                    }
+                  ]}
+        }
+        }
+    ],
+    "predicates":[{
+      "equals":{
+        "path":"/api/cars",
+        "method":"GET",
+        "query":{"brand":"Toyota"}
+      }
+    }]
+  }]
+}
+
+
+
+GET http://localhost:4002/api/cars?brand=Toyota
+Content-Type: application/json
+
+
+
+GET http://localhost:4002/api/cars
+Content-Type: application/json
+

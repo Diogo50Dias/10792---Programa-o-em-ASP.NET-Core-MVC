@@ -1,0 +1,54 @@
+POST http://localhost:2525/imposters
+Content-Type: application/json
+
+{
+  "name": "exercicio14",
+  "port": 2424,
+  "protocol": "http",
+  "stubs": [
+    {
+      "responses": [
+        {
+          "is": {
+            "statusCode": 415,
+            "headers": {"Content-Type": "application/json"},
+            "body": {
+              "error": "Not supported",
+              "message": "The header Content-Type: application/json e obrigatorio"
+            }
+          }
+        }
+      ],
+      "predicates": [
+        {
+          "equals": {
+            "method": "POST"
+          }
+        }
+      ]
+    }
+  ]
+}
+
+
+
+###
+
+#post sem o header Content-Type
+POST http://localhost:2424/api/profile
+
+{
+  "username": "user1",
+  "password": "pass1"
+}
+
+###
+
+# post com um Content-Type errado 
+POST http://localhost:2424/api/profile
+Content-Type: text/plain
+
+{
+  "username": "user1",
+  "password": "pass1"
+}

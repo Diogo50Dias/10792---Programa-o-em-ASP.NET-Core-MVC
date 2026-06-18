@@ -1,0 +1,56 @@
+POST http://localhost:2525/imposters
+Content-Type: application/json
+
+{
+  "name":"exercicio6",
+  "port": 1515,
+  "protocol":"http",
+  "stubs":[
+    {
+      "responses":[
+        {
+          "is":{
+            "statusCode":409,
+            "headers":{"Content-Type":"application/json"},
+            "body":{"error":"email_exists",
+                    "msg":"O email já está registado"}
+          }
+        }
+      ],
+      "predicates":[
+        {
+          "equals":{
+            "path":"/api/users",
+            "method":"POST",
+            "headers":{"Content-Type":"application/json"}
+          }
+        },
+        {
+          "contains":{
+            "body":"value"
+            }
+        }
+      ]
+    }
+  ]
+}
+
+
+
+POST http://localhost:1515/api/users
+Content-Type: application/json
+
+{
+    "username": "diogo123",
+    "email": "dias@example.com"
+}
+
+
+POST http://localhost:1515/api/users
+Content-Type: application/json
+
+{
+    "username": "Kitkat",
+    "email": "kitkat@example.com"
+}
+

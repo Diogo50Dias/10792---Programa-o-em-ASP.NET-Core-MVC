@@ -1,0 +1,54 @@
+POST http://localhost:2525/imposters
+Content-Type: application/json
+
+{
+  "name":"exercicio7",
+  "port": 1616,
+  "protocol":"http",
+  "stubs":[
+    {
+      "responses":[
+        {
+          "is":{
+            "statusCode":201,
+            "headers":{"Content-Type":"application/json",
+                        "Location":"/api/users/123"},
+            "body":{
+                "id":"123",
+                "status":"created",
+                "msg":"User criado com sucesso"
+            }
+          }
+        }
+      ],
+      "predicates":[
+        {
+          "equals":{
+            "path":"/api/users",
+            "method":"POST",
+            "headers":{"Content-Type":"application/json"}
+          }
+        },
+        {
+          "not":{
+            "equals":{
+                "body":{"email":"exists@example.com"}
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+
+
+###
+
+POST http://localhost:1616/api/users
+Content-Type: application/json 
+
+{
+    "name":"Diogo Dias",
+    "email":"diogo@example.com",
+    "id":50
+}

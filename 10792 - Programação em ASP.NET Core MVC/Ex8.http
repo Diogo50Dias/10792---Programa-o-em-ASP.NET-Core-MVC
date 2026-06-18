@@ -1,0 +1,65 @@
+POST http://localhost:2525/imposters
+Content-Type: application/json
+
+{
+  "name":"exercicio8",
+  "port": 1818,
+  "protocol":"http",
+
+  "stubs":[
+    {
+      "responses":[
+        {
+          "is":{
+            "statusCode":400,
+            "headers":{"Content-Type":"application/json"},
+            "body":{
+                "error":"missing_field",
+                "msg":"O campo value e obrigatório"
+            }
+          }
+        }
+      ],
+      "predicates":[
+        {
+          "equals":{
+            "path":"/api/temperature",
+            "method":"POST",
+            "headers":{"Content-Type":"application/json"}
+          }
+        },
+        {
+          "exists":{
+            "body":{
+                "value":false
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+
+
+###
+
+
+POST http://localhost:1818/api/temperature
+Content-Type: application/json 
+
+{
+    "teste":"ddddd"
+}
+
+###
+
+POST http://localhost:1818/api/temperature
+Content-Type: application/json 
+
+{
+    "teste":"ddddd",
+    "value":2
+}
+
+
+

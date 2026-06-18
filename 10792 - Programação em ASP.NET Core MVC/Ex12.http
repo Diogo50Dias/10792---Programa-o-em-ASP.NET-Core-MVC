@@ -1,0 +1,82 @@
+POST http://localhost:2525/imposters
+Content-Type: application/json
+
+{
+  "name": "exercicio12",
+  "port": 2222,
+  "protocol": "http",
+  "stubs": [
+    {
+      "responses": [
+        {
+          "is": {
+            "statusCode": 200,
+            "headers": {"Content-Type": "application/json"},
+            "body": {
+              "token": "dadada",
+              "expires_in":3600
+            }
+          }
+        }
+      ],
+      "predicates": [
+        {
+          "equals": {
+            "path": "/api/auth",
+            "method": "POST",
+            "headers": { "Content-Type": "application/json" }
+          }
+        },
+        {
+          "deepEquals": {
+            "body": {"username": "user1", "password":"pass1"}
+          }
+        }
+      ]
+    },
+    {
+      "responses": [
+        {
+          "is": {
+            "statusCode": 401,
+            "headers": {"Content-Type": "application/json"},
+            "body": {
+              "error": "error",
+              "msg":"credenciais invalidas"
+            }
+          }
+        }
+      ],
+      "predicates": [
+        {
+          "equals": {
+            "path": "/api/auth",
+            "method": "POST",
+            "headers": { "Content-Type": "application/json" }
+          }
+        }
+      ]  
+    }
+  ]
+}
+
+
+###
+
+POST http://localhost:2222/api/auth
+Content-Type: application/json
+
+{
+  "username": "user1",
+  "password": "pass1"
+}
+
+###
+
+POST http://localhost:2222/api/auth
+Content-Type: application/json
+
+{
+  "username": "usererror",
+  "password": "passerror"
+}

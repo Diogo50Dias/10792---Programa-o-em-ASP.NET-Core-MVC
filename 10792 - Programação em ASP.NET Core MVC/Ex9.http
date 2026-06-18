@@ -1,0 +1,89 @@
+POST http://localhost:2525/imposters
+Content-Type: application/json
+
+{
+  "name":"exercicio9",
+  "port": 1919,
+  "protocol":"http",
+
+  "stubs":[
+    {
+      "responses":[
+        {
+          "is":{
+            "statusCode":201,
+            "headers":{"Content-Type":"application/json"},
+            "body":{"status":"error",
+                    "msg":"error: valor inválido"}
+          }
+        }
+      ],
+      "predicates":[
+        {
+          "equals":{
+            "path":"/api/temperature",
+            "method":"POST"
+          }
+        },
+        {
+          "contains":{"body": "value"}
+        },
+        {
+          "not":{
+            "contains":{"body":"25"}
+          }
+        }
+      ]
+    },
+    {
+      "responses":[
+        {
+          "is":{
+            "statusCode":201,
+            "headers":{"Content-Type": "application/json"},
+            "body":{
+              "status":"created",
+              "msg":"criado com sucesso"
+            }
+          }
+        }
+      ],
+      "predicates":[
+        {
+          "equals":{
+            "path":"/api/temperature",
+            "method":"POST"
+          }
+        },
+        {
+          "contains":{"body":"value"}
+        }
+      ]
+    }
+  ]
+}
+
+
+###
+
+POST http://localhost:1919/api/temperature
+Content-Type: application/json 
+
+{
+    "sensor_id": 123,
+    "value": 25
+}
+
+
+###
+
+POST http://localhost:1919/api/temperature
+Content-Type: application/json 
+
+{
+    "sensor_id": 1,
+    "value": "vinte"
+}
+
+
+

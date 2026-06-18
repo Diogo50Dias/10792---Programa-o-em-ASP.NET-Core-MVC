@@ -1,0 +1,84 @@
+POST http://localhost:2525/imposters
+Content-Type: application/json
+
+{
+  "name": "exercicio11",
+  "port": 2121,
+  "protocol": "http",
+  "stubs": [
+    {
+      "responses": [
+        {
+          "is": {
+            "statusCode": 201,
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": {
+              "error": "duplicate_taks"
+            }
+          }
+        }
+      ],
+      "predicates": [
+        {
+          "equals": {
+            "path": "/api/tasks",
+            "method": "POST"
+          }
+        },
+        {
+          "contains": {
+            "body": {"title": "duplicate"}
+          }
+        }
+      ]
+    },
+    {
+      "responses": [
+        {
+          "is": {
+            "statusCode": 201,
+            "headers": {"Content-Type": "application/json"},
+            "Location": "/api/tasks/123",
+            "body": {
+              "id": 123,
+              "status":"created"
+            }
+          }
+        }
+      ],
+      "predicates": [
+        {
+          "equals": {
+            "path": "/api/tasks",
+            "method": "POST",
+            "headers": { "Content-Type": "application/json" }
+          }
+        }
+      ]  
+    }
+  ]
+}
+
+
+### 
+
+POST http://localhost:2121/api/tasks
+Content-Type: application/json
+
+{
+  "title": "duplicate",
+  "description": "task"
+}
+
+
+###
+
+POST http://localhost:2121/api/tasks
+Content-Type: application/json
+
+{
+  "title": "yamaha",
+  "description": "motas"
+}
